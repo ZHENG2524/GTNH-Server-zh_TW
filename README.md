@@ -7,8 +7,8 @@
 讓伺服器傳送的歡迎訊息與魔法護盾提示，也能以熟悉的繁體中文呈現。
 
 ![Language](https://img.shields.io/badge/語言-繁體中文%20zh__TW-276749?style=for-the-badge)
-![GTNH](https://img.shields.io/badge/測試版本-GTNH%202.8.4-2563eb?style=for-the-badge)
-![Scope](https://img.shields.io/badge/補丁範圍-10%20條訊息-f59e0b?style=for-the-badge)
+![GTNH](https://img.shields.io/badge/測試版本-GTNH%202.9.0-2563eb?style=for-the-badge)
+![Scope](https://img.shields.io/badge/補丁範圍-11%20條訊息-f59e0b?style=for-the-badge)
 
 **[快速使用](#-快速使用)** · **[補丁範圍](#-補丁涵蓋範圍)** · **[客戶端語言包](https://github.com/ZHENG2524/GTNH-Translations-zh_TW)** · **[問題回報](../../issues)**
 
@@ -21,10 +21,10 @@
 
 | 功能 | 涵蓋訊息 | 適用模組 |
 | :--- | ---: | :--- |
-| 👋 伺服器歡迎、任務書與社群連結提示 | **8 條** | GTNewHorizonsCoreMod |
+| 👋 伺服器歡迎、指南、任務書與社群連結提示 | **9 條** | GTNewHorizonsCoreMod |
 | 🛡️ 魔法護盾出現／消失提示 | **2 條** | YAMCore |
 | 📦 修補方式 | **產生新的 JAR** | 保留來源檔案 |
-| 🎮 已記錄測試基準 | **GTNH 2.8.4** | CoreMod 2.7.268 / YAMCore 0.7.1 |
+| 🎮 已核對版本基準 | **GTNH 2.9.0** | CoreMod 2.9.99 / YAMCore 0.7.5 |
 
 > [!NOTE]
 > 上表是**工具內已定義的 10 個翻譯鍵**，不代表能翻譯伺服器產生的所有英文訊息。此處列出的版本為現有專案紀錄中的測試基準，不代表本次 README 美化重新完成遊戲實測。
@@ -76,7 +76,7 @@ python3 tools/patch_server_jars.py "/srv/gtnh/mods" "./patched-jars"
 
 | 模組 JAR | 內部語言資源 | 翻譯內容 |
 | --- | --- | --- |
-| `GTNewHorizonsCoreMod-*.jar` | `assets/dreamcraft/lang/en_US.lang` | 8 條歡迎、任務書、Wiki、GitHub、Discord 提示 |
+| `GTNewHorizonsCoreMod-*.jar` | `assets/dreamcraft/lang/en_US.lang` | 9 條歡迎、指南、任務書、Wiki、GitHub、Discord 提示（對齊 2.9.0 `%s` 佔位符） |
 | `YAMCore-*.jar` | `assets/yamcore/lang/en_US.lang` | 2 條魔法護盾提示 |
 
 可在 [`tools/patch_server_jars.py`](tools/patch_server_jars.py) 檢視完整對應鍵與翻譯文字。補丁僅替換指定語言條目，不以修改遊戲機制為目的。
