@@ -46,7 +46,11 @@ def main():
     if len(sys.argv) != 3:
         raise SystemExit('用法：patch_server_jars.py <伺服器 mods 資料夾> <輸出資料夾>')
     mods, outdir = sys.argv[1:3]
+    if not os.path.isdir(mods):
+        raise SystemExit(f'ERROR: 找不到 mods 資料夾：{mods}')
     os.makedirs(outdir, exist_ok=True)
+    if os.path.realpath(mods) == os.path.realpath(outdir):
+        raise SystemExit('ERROR: 輸出資料夾不能和 mods 資料夾相同，否則原始 jar 會被覆寫損壞')
     for (prefix, entry), tr in T.items():
         matched = sorted(glob.glob(os.path.join(mods, prefix + '*.jar')))
         if not matched:
@@ -63,6 +67,8 @@ def main():
                         d = d_str.encode('utf-8')
                     zo.writestr(it, d)
             print(f'patched {dst} ({hits}/{len(tr)} keys)')
+            if 0 < hits < len(tr):
+                print(f'WARNING: {os.path.basename(src)} 有 {len(tr) - hits} 條沒有命中，模組版本可能不同')
             if hits == 0:
                 raise SystemExit(f'ERROR: {os.path.basename(src)} 沒有命中任何目標鍵，請檢查版本相容性')
 
